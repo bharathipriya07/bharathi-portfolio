@@ -40,11 +40,6 @@ export default function Hero() {
             <p className="text-lg leading-relaxed text-ink-muted sm:text-xl">
               {profile.summary}
             </p>
-            {profile.careerSummary && (
-              <p className="text-base font-medium leading-relaxed text-ink">
-                {profile.careerSummary}
-              </p>
-            )}
           </motion.div>
 
           <motion.div

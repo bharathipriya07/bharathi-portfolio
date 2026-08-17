@@ -6,7 +6,7 @@ import { about } from '@/data/portfolio'
 export default function About() {
   return (
     <section id="about" className="section-container py-24 md:py-32">
-      <SectionHeading eyebrow={about.eyebrow} heading={about.heading} />
+      <SectionHeading eyebrow="Who I Am" heading={about.heading} />
 
       <div className="mt-12 grid gap-12 md:grid-cols-[1.3fr_1fr]">
         <div className="space-y-5">
