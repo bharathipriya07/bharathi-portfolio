@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border-glass;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg text-ink font-body antialiased;
+    background-image: theme('backgroundImage.radial-fade');
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+
+  ::selection {
+    background: rgba(34, 211, 238, 0.25);
+    color: #fff;
+  }
+
+  /* Visible keyboard focus everywhere */
+  :focus-visible {
+    outline: 2px solid #22D3EE;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #05070D;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1c2536;
+    border-radius: 8px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2a3548;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply relative rounded-2xl border border-border-glass bg-white/[0.03] backdrop-blur-xl shadow-card;
+  }
+
+  .glass-card:hover {
+    @apply border-border-glassHover;
+  }
+
+  .section-container {
+    @apply mx-auto w-full max-w-6xl px-6 md:px-10;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs tracking-[0.25em] uppercase text-cyan-glow/80;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-full bg-cta-gradient px-6 py-3 font-medium text-bg shadow-glow transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 rounded-full border border-border-glass bg-white/[0.02] px-6 py-3 font-medium text-ink backdrop-blur-md transition-all duration-200 hover:border-cyan-glow/40 hover:bg-white/[0.05];
+  }
+
+  .badge {
+    @apply rounded-full border border-border-glass bg-white/[0.03] px-3 py-1 font-mono text-xs text-ink-muted;
+  }
+}
+
+/* Custom cursor (desktop only, toggled via JS adding .has-custom-cursor to <html>) */
+.has-custom-cursor {
+  cursor: none;
+}
+.has-custom-cursor a,
+.has-custom-cursor button,
+.has-custom-cursor input,
+.has-custom-cursor textarea {
+  cursor: none;
+}
